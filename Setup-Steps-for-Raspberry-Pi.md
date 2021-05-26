@@ -9,10 +9,10 @@ Setup steps on Raspberry Pi OS Lite (March 4, 2021):
 - `sudo apt-get install unclutter`
 - `sudo apt-get install default-jdk`
 - Follow all steps on https://cdn.shopify.com/s/files/1/0563/2029/5107/files/PICAN3_UGA_10.pdf to setup/enable the PiCAN3
-  Local File: https://github.com/dwitt/Python_Avionics/blob/main/PICAN3_UGA_10.pdf
-- Follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution
-- `mkdir ~/pidgc`
-- Put pidgc.jar into ~/pidgc
+(Local File: https://github.com/dwitt/Python_Avionics/blob/main/PICAN3_UGA_10.pdf)
+- If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution
+>- `mkdir ~/pidgc`
+>- Put pidgc.jar into ~/pidgc
 - Edit `/boot/config.txt`. Add:
 ~~~
 initial_turbo=60
