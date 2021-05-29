@@ -1,8 +1,8 @@
 
 Raspberry Pi based Electronic Flight Information System (PiEfis)
 
-Setup steps on Raspberry Pi OS Lite (March 4, 2021):
-- raspi-config / Boot Options / Console Autologin
+Setup steps on Raspberry Pi OS Lite (32-bit) Released 2021-05-07:
+- `sudo raspi-config` -> 1 System Options -> S5 Boot / Auto Login -> B2 Console Autologin
 - `sudo apt-get install libgles2`
 - `sudo apt-get install --no-install-recommends xserver-xorg x11-xserver-utils xinit`
 - `sudo apt-get install --no-install-recommends chromium-browser`
