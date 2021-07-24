@@ -6,3 +6,5 @@ Generally the data for the CAN bus is packed little-endian meaning least signifi
 |Angle of Attack (AoA)|0x29|AoA <br/>byte0|AoA <br/>byte1|||||||
 |Outside Temperature and Humidity (OAT)|0x2A|OAT<br/> (C x 10)<br/> byte 0|OAT<br/> (C x 10)<br/> byte1|Humidity %|||||
 |Raw Altimeter Data STATICP|0x2B|Static Pressure<br/>(hPa x 10)<br/> byte 0|Static Pressure<br/>(hPa x 10)<br/>byte 1|Sensor Temp||||||
+|||||||||||
+|AHRS Orientation|0x48|Heading <br/>byte 0| Heading <br/>
