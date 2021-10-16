@@ -19,10 +19,10 @@ First update package list and update all installed packages
 
 The following packages install the required library to support WebGL, X11 (the graphical interface) the browser, uncluttered (to hide the mouse pointer)
 
-- `sudo apt-get install libgles2`
-- `sudo apt-get install --no-install-recommends xserver-xorg x11-xserver-utils xinit`
-- `sudo apt-get install --no-install-recommends chromium-browser`
-- `sudo apt-get install unclutter`
+- `sudo apt install libgles2`
+- `sudo apt install --no-install-recommends xserver-xorg x11-xserver-utils xinit`
+- `sudo apt install --no-install-recommends chromium-browser`
+- `sudo apt install unclutter`
 
 ## Setup the CAN interface
 Follow the steps to enable your CAN interface. This will generally involve turning on the SPI interface and enabling the appropriate overlay for your CAN interface. For CAN interfaces based on the Microchip MCP2515 you will likely need to do the following, but you should always check the instructions for your interface. The steps below are just for reference:
