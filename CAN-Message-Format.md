@@ -7,4 +7,6 @@ Generally the data for the CAN bus is packed little-endian meaning least signifi
 |Outside Temperature and Humidity (OAT)|0x2A|OAT<br/> (C x 10)<br/> byte 0|OAT<br/> (C x 10)<br/> byte1|Humidity %|||||
 |Raw Altimeter Data STATICP|0x2B|Static Pressure<br/>(hPa x 10)<br/> byte 0|Static Pressure<br/>(hPa x 10)<br/>byte 1|Sensor Temp||||||
 |||||||||||
-|AHRS Orientation|0x48|Heading <br/>byte 0| Heading <br/>
+|AHRS Orientation|0x48|Heading <br/>byte 0| Heading <br/> byte 1|Pitch <br/> byte 0|Pitch <br/> byte 1|Roll <br /> byte 0|Roll <br/> byte 1|Turn Rate<br/>byte 0|Turn Rate<br/>byte 1|
+|AHRS Acceleration|0x49|Acc X<br/>byte 0|Acc X<br/>byte 1|Acc Y<br/>byte 0|Acc Y<br/>byte 1|Acc Z<br/>byte 0|Acc Z<br/>byte 1|Calib.<br/>byte 0|Calib.<br/>byte 1|
+
