@@ -13,6 +13,7 @@ Raspberry Pi based Electronic Flight Information System (PiEfis)
     - -> 1 System Options -> S4 Hostname
     - If you want to be able to SSH to your PiEfis. (This can be helpful while setting everything up.)
     - -> 3 Interface Options -> P2 SSH
+    - -> 5 Localization Options -> L3 Keyboard -> _select the keyboard configuration_ and _enable ctrl+alt+backspace to exit X server_
 
   - You will most likely be prompted to reboot after making these changes.
 
