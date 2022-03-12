@@ -1,9 +1,10 @@
 
 Raspberry Pi based Electronic Flight Information System (PiEfis)
 
-## Setup steps on Raspberry Pi OS Lite (32-bit) Released 2021-05-07:
+## Setup steps on Raspberry Pi OS Lite (32-bit) Released 2022-01-28, Debian 11(bullseye), kernel 5.10:
 - `sudo raspi-config` **note:** raspi-config changes from time to time so the selections below may not exactly match the version of raps-config installed on you Pi.
   - -> 1 System Options -> S5 Boot / Auto Login -> B2 Console Autologin
+
   - **The following are optional**
     - If you want to use Wi-Fi the country needs to be set.
     - -> 5 Localisation Options -> L4 WLAN Country -> _select appropriate country_
@@ -12,12 +13,17 @@ Raspberry Pi based Electronic Flight Information System (PiEfis)
     - -> 1 System Options -> S4 Hostname
     - If you want to be able to SSH to your PiEfis. (This can be helpful while setting everything up.)
     - -> 3 Interface Options -> P2 SSH
+
+  - You will most likely be prompted to reboot after making these changes.
+
 ## Install packages
 First update package list and update all installed packages
 - `sudo apt update`
 - `sudo apt full-upgrade`
 
 The following packages install the required library to support WebGL, X11 (the graphical interface) the browser, uncluttered (to hide the mouse pointer)
+
+--EDITING HERE--
 
 - `sudo apt install libgles2`
 - `sudo apt install --no-install-recommends xserver-xorg x11-xserver-utils xinit`
