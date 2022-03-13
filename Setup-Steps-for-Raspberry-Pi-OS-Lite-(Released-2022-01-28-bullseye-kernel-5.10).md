@@ -46,7 +46,19 @@ dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
   - To save the file and exit the nano editor type `ctrl-s` and `ctrl-x`.
 
 ## Set the screen resolution
-If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution
+If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution.
+
+### 7" Raspberry Pi Touch Display
+If you want to rotate this display you will need to edit /boot/cmdline.txt and add the following at the end of the single line.
+
+Raspberry Pi 4
+~~~
+video=DSI-1:800x480@60,rotate=90
+~~~
+To rotate the touch screen as well you will need to edit /boot/config.txt and add the following line.
+~~~
+dtoverlay=rpi-ft5406,touchscreen-swapped-x-y=1,touchscreen-inverted-x=1
+~~~
 
 ## Create the local directories
 - `mkdir ~/Python_Avionics`
@@ -58,6 +70,7 @@ If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic
 - `sudo pip3 install asyncio`
 - `sudo pip3 install aiohttp`
 - `sudo pip3 install python-can`
+- `sudo pip3 install adafruit-circuitpython-seesaw`
 
 ## Configure the Pi boot up to decrease the time required
 - Edit /boot/config.txt using the command `sudo nano /boot/config.txt` and add the lines below at the end of the file. This will enable turbo mode for 60 seconds to speed up booting. The splash screen will be disabled and the boot delay is set to 0 seconds
