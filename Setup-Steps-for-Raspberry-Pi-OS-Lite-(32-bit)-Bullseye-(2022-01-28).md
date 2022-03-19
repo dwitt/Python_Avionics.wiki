@@ -1,7 +1,7 @@
 
 Raspberry Pi based Electronic Flight Information System (PiEfis)
 
-# Setup steps on Raspberry Pi OS Lite (64-bit) Released 2022-01-28
+# Setup steps on Raspberry Pi OS Lite (32-bit) Released 2022-01-28
 
 ## Create an SD Card
 
@@ -91,6 +91,7 @@ dtoverlay=rpi-ft5406,touchscreen-swapped-x-y=1,touchscreen-inverted-x=1
 - `sudo pip3 install asyncio`
 - `sudo pip3 install aiohttp`
 - `sudo pip3 install python-can`
+- `sudo pip3 install adafruit-circuitpython-seesaw`
 
 ## Configure the Pi boot up to decrease the time required
 - Edit /boot/config.txt using the command `sudo nano /boot/config.txt` and add the lines below at the end of the file. This will enable turbo mode for 60 seconds to speed up booting. The splash screen will be disabled and the boot delay is set to 0 seconds
