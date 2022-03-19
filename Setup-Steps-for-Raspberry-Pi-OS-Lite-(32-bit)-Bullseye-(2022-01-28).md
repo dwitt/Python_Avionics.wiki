@@ -77,10 +77,7 @@ Raspberry Pi 4
 ~~~
 video=DSI-1:800x480@60,rotate=90
 ~~~
-To rotate the touch screen as well you will need to edit /boot/config.txt and add the following line.
-~~~
-dtoverlay=rpi-ft5406,touchscreen-swapped-x-y=1,touchscreen-inverted-x=1
-~~~
+
 
 ## Create the local directories
 - `mkdir ~/Python_Avionics`
