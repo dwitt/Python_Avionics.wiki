@@ -67,7 +67,19 @@ The following packages install the required library to support WebGL, X11 (the g
 - `sudo apt install unclutter`
 
 ## Set the screen resolution
-If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution
+If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution.
+
+### 7" Raspberry Pi Touch Display
+If you want to rotate this display you will need to edit /boot/cmdline.txt and add the following at the end of the single line.
+
+Raspberry Pi 4
+~~~
+video=DSI-1:800x480@60,rotate=90
+~~~
+To rotate the touch screen as well you will need to edit /boot/config.txt and add the following line.
+~~~
+dtoverlay=rpi-ft5406,touchscreen-swapped-x-y=1,touchscreen-inverted-x=1
+~~~
 
 ## Create the local directories
 - `mkdir ~/Python_Avionics`
