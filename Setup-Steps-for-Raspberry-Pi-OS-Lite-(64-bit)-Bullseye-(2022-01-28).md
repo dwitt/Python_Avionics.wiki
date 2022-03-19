@@ -41,7 +41,7 @@ dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
   ~~~
   If the can bus is working you can continue with the setup.
 
-## Setup
+## System Setup
 - Update your Raspberry Pi OS using:
 ~~~ 
 sudo apt update
