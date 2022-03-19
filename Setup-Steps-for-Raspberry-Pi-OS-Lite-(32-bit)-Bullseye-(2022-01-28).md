@@ -77,6 +77,20 @@ Raspberry Pi 4
 ~~~
 video=DSI-1:800x480@60,rotate=90
 ~~~
+To rotate the touch screen a transformation matrix needs to be applied to the touch screen. Edit the file `40-libinput.con` found in the `/usr/share/X1/xorg.conf.d` directory. Find the section that looks like:
+~~~
+Section "InputClass"
+        Identifier "libinput touchscreen catchall"
+        MatchIsTouchscreen "on"
+        MatchDevicePath "/dev/input/event*"
+        Driver "libinput"
+EndSection
+~~~
+And add the following in line after `MatchIsTouchscreen "on"` to rotate the touch screen 270 degrees:
+~~~
+Option "TransformationMatrix" "0 -1 1 1 0 0 0 0 1"
+~~~
+To rotate 90 degrees use a matrix of `"0 1 0 -1 0 1 0 0 1"`.
 
 
 ## Create the local directories
