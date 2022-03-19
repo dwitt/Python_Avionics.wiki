@@ -50,6 +50,7 @@ sudo apt full-upgrade
 
 - `sudo raspi-config` **note:** raspi-config changes from time to time so the selections below may not exactly match the version of raps-config installed on you Pi.
   - -> 1 System Options -> S5 Boot / Auto Login -> B2 Console Autologin
+  - -> 3 Interface Options ->I5 I2C Enable the Arm I2C interface.
   - **The following are optional** and were probably competed as part of the SD card creation.
     - If you want to use Wi-Fi the country needs to be set.
     - -> 5 Localisation Options -> L4 WLAN Country -> _select appropriate country_
