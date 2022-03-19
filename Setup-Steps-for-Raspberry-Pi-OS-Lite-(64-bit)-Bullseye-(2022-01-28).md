@@ -1,10 +1,56 @@
 
 Raspberry Pi based Electronic Flight Information System (PiEfis)
 
-## Setup steps on Raspberry Pi OS Lite (32-bit) Released 2021-05-07:
+# Setup steps on Raspberry Pi OS Lite (64-bit) Released 2022-01-28
+
+## Create an SD Card
+
+Use the Raspberry Pi Imager program that can be found on the [raspberrypi.com](https://raspberrypi.com) website at [www.raspberrypi.com/software/](https://www.raspberrypi.com/software/) to create an SD card image. Use the advanced options, gear icon, to setup the following:
+- set the hostname so you can find the EFIS if you are using a local network.
+- enable SSH if you want to connect to the EFIS while setting things up.
+- set the username and password. 
+- configure wifi if you plan to connect to the EFIS locally.  
+- set the local and keyboard layout.
+Save your changes, write the SD card with the Raspberry Pi OS Lite (64-bit).
+
+Insert the programmed card into your Pi and start it.
+
+## Setup the CAN interface
+I suggest doing this first as I had issues sometimes with it and wanted to make sure it was working before getting the rest of the software installed.
+
+- Edit /boot/config.txt using the command `sudo nano /boot/config.txt`
+- Add the following line at the end of the file. 
+~~~
+dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
+~~~
+- You need to check the frequency of the oscillator/crystal on your CAN board and ensure that the frequency entered into the config.txt file matches. If you find your board doesn't work you can try reducing the spimaxfrequency value. Some boards need 1000000.
+- To save the file and exit the nano editor type `ctrl-s` and `ctrl-x`.
+- Reboot the Pi using `sudo reboot` to enable the can interface.
+- After the Pi restarts you can check if the can interface was recognized by typing `dmesg | -i "\(can\|spi\)"`. This should give you a message that the MCP2515 was successfully initialized. At this point if the interface initialized it should work. If you want to be absolutely sure and you have the ability to send can messages to the Pi you can do the following:
+  - Start the can interface by typing the following where the bitrate matches the rate that you are sending on the can bus.
+  ~~~
+  sudo ip link set can0 up type can bitrate 250000
+  ~~~ 
+  - Install the can utilities by typing
+  ~~~
+  sudo apt install can-utils
+  ~~~
+  - Finally, use the can dump command to see what is coming in the can bus.
+  ~~~
+  candump can0
+  ~~~
+  If the can bus is working you can continue with the setup.
+
+## Setup
+- Update your Raspberry Pi OS using:
+~~~ 
+sudo apt update
+sudo apt full-upgrade
+~~~
+
 - `sudo raspi-config` **note:** raspi-config changes from time to time so the selections below may not exactly match the version of raps-config installed on you Pi.
   - -> 1 System Options -> S5 Boot / Auto Login -> B2 Console Autologin
-  - **The following are optional**
+  - **The following are optional** and were probably competed as part of the SD card creation.
     - If you want to use Wi-Fi the country needs to be set.
     - -> 5 Localisation Options -> L4 WLAN Country -> _select appropriate country_
     - -> 1 System Options -> S1 Wireless LAN -> _set the SSID and password as appropriate_
@@ -13,32 +59,12 @@ Raspberry Pi based Electronic Flight Information System (PiEfis)
     - If you want to be able to SSH to your PiEfis. (This can be helpful while setting everything up.)
     - -> 3 Interface Options -> P2 SSH
 ## Install packages
-First update package list and update all installed packages
-- `sudo apt update`
-- `sudo apt full-upgrade`
-
 The following packages install the required library to support WebGL, X11 (the graphical interface) the browser, uncluttered (to hide the mouse pointer)
 
 - `sudo apt install libgles2`
 - `sudo apt install --no-install-recommends xserver-xorg x11-xserver-utils xinit`
 - `sudo apt install --no-install-recommends chromium-browser`
 - `sudo apt install unclutter`
-
-## Setup the CAN interface
-Follow the steps to enable your CAN interface. This will generally involve turning on the SPI interface and enabling the appropriate overlay for your CAN interface. For CAN interfaces based on the Microchip MCP2515 you will likely need to do the following, but you should always check the instructions for your interface. The steps below are just for reference:
-
-- `sudo raspi-config`
-  - -> 3 Interface Options -> P4 SPI - _enable the SPI interface_.  **note:** SPI is enabled in /boot/config.txt by adding or uncommenting the line shown below. This is what enabling the SPI option in raspy-config does.
-~~~
-dtparam=spi=on
-~~~ 
-  - Edit /boot/config.txt using the command `sudo nano /boot/config.txt`
-  - Add the following line at the end of the file. 
-~~~
-dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
-~~~
-  - You need to check the frequency of the oscillator/crystal on your CAN board and ensure that the frequency entered into the config.txt file matches. If you find your board doesn't work you can try reducing the spimaxfrequency value. Some boards need 1000000.
-  - To save the file and exit the nano editor type `ctrl-s` and `ctrl-x`.
 
 ## Set the screen resolution
 If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution
