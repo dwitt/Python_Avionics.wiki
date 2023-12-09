@@ -14,4 +14,8 @@ Generally the data for the CAN bus is packed little-endian meaning least signifi
 |||||||||||
 |GPS Co-ordinates<br/>[signed integer]<br/>(degrees x 1,000,000)|0x63|Latitude<br/>byte 0|Latitude<br/>byte 1|Latitude<br/>byte 2|Latitude<br/>byte 3|Longitude<br/>byte 0|Longitude<br/>byte 1|Longitude<br/>byte 2|Longitude<br/>byte 3|
 |GPS: GS, Alt, True Track|0x64|Ground<br/>Speed<br/>byte 0|Ground<br/>Speed<br/>byte 1|Altitude<br/>byte 0|Altitude<br/>byte 1|True Track<br/>byte 0|True Track<br/>byte1|||
+|EMS. RPM|0x32|RPM <br/>byte 0|RPM </br>byte 1|||||||
+|EMS. Oil Temp., Oil Pres.|0x51|Oil Pressure<br/>(psi)<br/>byte 0
+
+
 
