@@ -3,10 +3,10 @@ Generally the data for the CAN bus is packed little-endian meaning least signifi
 | Message Description | ID<br/>(hex) | byte 0 | byte 1 | byte 2 | byte 3 | byte 4 | byte 5 | byte 6 | byte 7 |
 |---------------------|----------|--------|--------|--------|--------|--------|--------|--------|--------|
 |Airspeed, Altitude, VSI<br/>[signed integers]<br/>(knots, ft, ft/min)|0x28|Airspeed <br/>byte 0|Airspeed <br/>byte 1|Altitude <br/>byte 0|Altitude byte 1|Altitude byte 2|Vertical Speed <br/>byte 0|Vertical Speed<br/> byte 1|unused|
-|*Angle of Attack (AoA)*|0x29|AoA <br/>byte0|AoA <br/>byte1|||||||
-|*Outside Temperature and Humidity (OAT)*|0x2A|OAT<br/> (C x 10)<br/> byte 0|OAT<br/> (C x 10)<br/> byte1|Humidity %|||||
+|*Angle of Attack (AoA)*|0x29|AoA <br/>byte0|AoA <br/>byte1| | | | | | |
+|*Outside Temperature and Humidity (OAT)*|0x2A|OAT<br/> (C x 10)<br/> byte 0|OAT<br/> (C x 10)<br/> byte1|Humidity %| | | | |
 |Raw Altimeter Data STATICP|0x2B|Static Pressure<br/>(hPa x 10)<br/> byte 0|Static Pressure<br/>(hPa x 10)<br/>byte 1|Sensor Temp||||||
-|QNH<br>[unsigned integers]<br/>(hPa, in-Hg x 100)|0x2E|QNH (hpa)<br/>byte 0|QNH (hpa)<br/>byte 1|QNH<br/>(in-Hg x 100)<br/>byte 0|QNH<br/>(in-Hg x 100)<br>byte 1| 
+|QNH<br>[unsigned integers]<br/>(hPa, in-Hg x 100)|0x2E|QNH (hpa)<br/>byte 0|QNH (hpa)<br/>byte 1|QNH<br/>(in-Hg x 100)<br/>byte 0|QNH<br/>(in-Hg x 100)<br>byte 1||||
 |||||||||||
 |AHRS Orientation|0x48|Heading <br/>byte 0| Heading <br/> byte 1|Pitch <br/> byte 0|Pitch <br/> byte 1|Roll <br /> byte 0|Roll <br/> byte 1|Turn Rate<br/>byte 0|Turn Rate<br/>byte 1|
 |AHRS Acceleration|0x49|Acc X<br/>byte 0|Acc X<br/>byte 1|Acc Y<br/>byte 0|Acc Y<br/>byte 1|Acc Z<br/>byte 0|Acc Z<br/>byte 1|Calib.<br/>byte 0|Calib.<br/>byte 1|
