@@ -62,7 +62,7 @@ sudo apt full-upgrade
 ## Install packages
 The following packages install the required library to support WebGL, X11 (the graphical interface) the browser, uncluttered (to hide the mouse pointer)
 
-sudo apt install libgles2
+`sudo apt install libgles2
 sudo apt install --no-install-recommends xserver-xorg x11-xserver-utils xinit
 sudo apt install --no-install-recommends chromium-browser
 sudo apt install unclutter`
