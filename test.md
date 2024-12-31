@@ -1,7 +1,7 @@
 
 Raspberry Pi based Electronic Flight Information System (PiEfis)
 
-# Setup steps on Raspberry Pi OS Lite (32-bit) Released 2022-01-28
+# Setup steps on Raspberry Pi OS Lite (32-bit) Released **NOVEMBER 2024**
 
 ## Create an SD Card
 
@@ -11,7 +11,7 @@ Use the Raspberry Pi Imager program that can be found on the [raspberrypi.com](h
 - set the username and password. 
 - configure wifi if you plan to connect to the EFIS locally.  
 - set the local and keyboard layout.
-Save your changes, write the SD card with the Raspberry Pi OS Lite (64-bit).
+Save your changes, write the SD card with the Raspberry Pi OS Lite (32-bit).
 
 Insert the programmed card into your Pi and start it.
 
