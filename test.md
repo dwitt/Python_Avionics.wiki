@@ -69,6 +69,12 @@ sudo apt install --no-install-recommends chromium-browser
 sudo apt install unclutter
 ~~~
 
+Chromium needs to be able to access the .config directory in the users home. I found mine was owned by root and prevented Chromium from running. This can be changed using
+~~~
+chown pi:pi .config
+~~~
+In the users home directory. Adjust pi:pi as required based on the userid. 
+
 ## Set the screen resolution
 If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution.
 
