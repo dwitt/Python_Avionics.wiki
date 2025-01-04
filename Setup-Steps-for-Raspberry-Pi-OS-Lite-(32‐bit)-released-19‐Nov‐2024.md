@@ -1,7 +1,7 @@
 
 Raspberry Pi based Electronic Flight Information System (PiEfis)
 
-# Setup steps on Raspberry Pi OS Lite (32-bit) Released **NOVEMBER 2024**
+# Setup steps on Raspberry Pi OS Lite (32-bit) Released 19-Nov-2024
 
 ## Create an SD Card
 
