@@ -75,17 +75,26 @@ chown pi:pi .config
 ~~~
 In the users home directory. Adjust pi:pi as required based on the userid. 
 
-## Set the screen resolution
-If required, follow instructions on https://www.raspberrypi.org/forums/viewtopic.php?t=24679#p227301 to set the proper resolution.
+## Rotate the Display
 
-### 7" Raspberry Pi Touch Display
-If you want to rotate this display you will need to edit /boot/cmdline.txt and add the following at the end of the single line.
+The display can be rotated by adding or editing one of the Xorg configuration files.
 
-Raspberry Pi 4
+Add a `10-monitor.conf` file to the `/usr/share/x11/xorg.conf.d` directory. It should contain the following:
+
 ~~~
-video=DSI-1:800x480@60,rotate=90
+Section "Monitor"
+    Identifier "DSI-1"
+    Option "Rotate" "right"  # or left, inverted, normal
+EndSection
+
+Section "Screen"
+    Identifier "Screen0"
+    Device "Device0"
+    Monitor "DSI-1"
+EndSection
 ~~~
-To rotate the touch screen a transformation matrix needs to be applied to the touch screen. Edit the file `40-libinput.con` found in the `/usr/share/X1/xorg.conf.d` directory. Find the section that looks like:
+
+To rotate the touch screen a transformation matrix needs to be applied to the touch screen. Edit the file `40-libinput.con` found in the `/usr/share/X11/xorg.conf.d` directory. Find the section that looks like:
 ~~~
 Section "InputClass"
         Identifier "libinput touchscreen catchall"
@@ -106,12 +115,31 @@ To rotate 90 degrees use a matrix of `"0 1 0 -1 0 1 0 0 1"`.
 - `mkdir ~/Python_Avionics/support`
 - Copy the files from `RPi4` and `RPi4/support` in the repo to `~/Python_Avionics` and `~/Python_Avionics/support`
 
-## Add Files for python3
-- `sudo apt install --no-install-recommends python3-pip`
+## Add Files for Python 3
+Python 3 should already be installed. You can double check it using
+
+`sudo apt install -s python3`
+
+First, you need to install pip and virtual env so that it can be used to install Python libraries in the environment we are going to use
+
+`sudo apt install --no-install-recommends python3-virtualenv`
+`sudo apt install --no-install-recommends python3-pip`
+
+Next, create a virtual environment and activate it. Do this from the home directory.
+
+`virtualenv Python_Avionics`
+
+Activate the environment.
+
+`source Python_Avionics/bin/activate`
+
+Finally install the required packages.
+
 - `sudo pip3 install asyncio`
 - `sudo pip3 install aiohttp`
 - `sudo pip3 install python-can`
 - `sudo pip3 install adafruit-circuitpython-seesaw`
+- `pip3 install adafruit_extended_bus
 
 ## Configure the Pi boot up to decrease the time required
 - Edit /boot/config.txt using the command `sudo nano /boot/config.txt` and add the lines below at the end of the file. This will enable turbo mode for 60 seconds to speed up booting. The splash screen will be disabled and the boot delay is set to 0 seconds
