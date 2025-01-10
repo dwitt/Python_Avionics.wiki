@@ -26,7 +26,7 @@ dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
 - You need to check the frequency of the oscillator/crystal on your CAN board and ensure that the frequency entered into the config.txt file matches. If you find your board doesn't work you can try reducing the spimaxfrequency value. Some boards need 1000000.
 - To save the file and exit the nano editor type `ctrl-s` and `ctrl-x`.
 - Reboot the Pi using `sudo reboot` to enable the can interface.
-- After the Pi restarts you can check if the can interface was recognized by typing `dmesg | -i "\(can\|spi\)"`. This should give you a message that the MCP2515 was successfully initialized. At this point if the interface initialized it should work. If you want to be absolutely sure and you have the ability to send can messages to the Pi you can do the following:
+- After the Pi restarts you can check if the can interface was recognized by typing `dmesg | grep -i "\(can\|spi\)"`. This should give you a message that the MCP2515 was successfully initialized. At this point if the interface initialized it should work. If you want to be absolutely sure and you have the ability to send can messages to the Pi you can do the following:
   - Start the can interface by typing the following where the bitrate matches the rate that you are sending on the can bus.
   ~~~
   sudo ip link set can0 up type can bitrate 250000
