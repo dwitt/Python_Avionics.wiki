@@ -139,16 +139,16 @@ Finally install the required packages.
 - `sudo pip3 install aiohttp`
 - `sudo pip3 install python-can`
 - `sudo pip3 install adafruit-circuitpython-seesaw`
-- `pip3 install adafruit_extended_bus
+- `pip3 install adafruit_extended_bus`
 
 ## Configure the Pi boot up to decrease the time required
 - Edit /boot/config.txt using the command `sudo nano /boot/config.txt` and add the lines below at the end of the file. This will enable turbo mode for 60 seconds to speed up booting. The splash screen will be disabled and the boot delay is set to 0 seconds
 ~~~
 initial_turbo=60
 disable_splash=1
-boot_delay=0
+<!-- boot_delay=0 --->
 ~~~
-- Add `quiet` to `/boot/cmdline.txt`. _**note:** Originally included `fast boot` after `quiet`_
+<!-- - Add `quiet` to `/boot/cmdline.txt`. _**note:** Originally included `fast boot` after `quiet` -->
 
 ## Configure the Pi to start the CAN interface
 - Copy the file `linux/can0.service` from the repo to the directory `/etc/systemd/system/`
@@ -160,8 +160,7 @@ sudo systemctl start can0
 ~~~
 - NOTE: if the can interface is already running the start command will fail.
 
-## Configure the Pi to start the CAN interface, X and run Chromium on startup
-- Copy the file `linux/interface-can` from the repo to the directory `/etc/network/interfaces.d`
+## Configure the Pi to start X and run Chromium on startup
 - Add contents of `linux/.xinitrc` from repo into file `~/.xinitrc`
 - Add contents of `linux/.bash_profile` from repo into file `~/.bash_profile`
 - Copy the file `linux/piefis.service` from repo to `/etc/systemd/system/piefis.service`
