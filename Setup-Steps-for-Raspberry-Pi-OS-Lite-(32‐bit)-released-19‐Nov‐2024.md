@@ -150,6 +150,16 @@ boot_delay=0
 ~~~
 - Add `quiet` to `/boot/cmdline.txt`. _**note:** Originally included `fast boot` after `quiet`_
 
+## Configure the Pi to start the CAN interface
+- Copy the file `linux/can0.service` from the repo to the directory `/etc/systemd/system/`
+- Enable the service and start it.
+- NOTE: if required, edit `can0.service` to set the correct bitrate for the can bus.
+~~~
+sudo systemctl enable can0
+sudo systemctl start can0
+~~~
+- NOTE: if the can interface is already running the start command will fail.
+
 ## Configure the Pi to start the CAN interface, X and run Chromium on startup
 - Copy the file `linux/interface-can` from the repo to the directory `/etc/network/interfaces.d`
 - Add contents of `linux/.xinitrc` from repo into file `~/.xinitrc`
